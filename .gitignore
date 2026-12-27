@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Competition data must not be redistributed; models and run artifacts are large
+/data/
+/saved_models/
+/models/
+/runs/
+/result/

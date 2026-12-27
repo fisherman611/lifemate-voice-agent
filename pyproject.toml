@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lifemate"
+version = "0.1.0"
+description = "Offline Vietnamese voice agent that turns speech into verified tool calls"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+inference = [
+    "accelerate==1.14.0",
+    "numpy==2.2.6",
+    "pyvi==0.1.1",
+    "sentence-transformers==5.7.0",
+    "soundfile==0.13.1",
+    "torch==2.10.0",
+    "transformers==4.57.6",
+]
+# Qwen3.5 needs transformers 5, so training uses its own environment.
+training = ["accelerate", "jiwer==4.0.0", "peft", "pyvi==0.1.1", "sentence-transformers", "soundfile", "torch", "transformers>=5.2"]
+dev = ["jiwer==4.0.0", "pytest", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "training"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "B905", "E501"]

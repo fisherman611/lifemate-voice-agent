@@ -1,0 +1,9 @@
+*
+!docker/requirements-vllm.txt
+!saved_models
+!pyproject.toml
+!README.md
+!LICENSE
+!src
+**/__pycache__
+**/.cache
