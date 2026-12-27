@@ -1,4 +1,4 @@
-"""Runtime settings. Defaults reproduce the best public-leaderboard configuration."""
+"""Runtime settings for the agent and its models."""
 
 from __future__ import annotations
 
